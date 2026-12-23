@@ -1,0 +1,599 @@
+== kernel
+Linux (none) 6.18.21-gbos-whl #66 SMP PREEMPT Sun Nov 29 02:12:17 UTC 2026 x86_64 GNU/Linux
+== cpu
+model name	: Intel(R) Core(TM) i5-6200U CPU @ 2.30GHz
+avx yes
+avx2 yes
+fma yes
+bmi2 yes
+sha_ni NO
+gfni NO
+avx_vnni NO
+avx512f NO
+== dmi
+sys_vendor=LENOVO
+product_name=80Q6
+product_version=Lenovo ideapad 300-14ISK
+bios_version=D5CN43WW
+board_name=Paris 4A8
+== pci devices without a driver (slot class vendor:device modalias)
+0000:00:1f.0 0x060100 0x8086:0x9d48 modalias=pci:v00008086d00009D48sv000017AAsd00003808bc06sc01i00
+0000:00:1f.2 0x058000 0x8086:0x9d21 modalias=pci:v00008086d00009D21sv000017AAsd00003808bc05sc80i00
+== usb devices (vid:pid product)
+1a40:0101 USB2.0 HUB drv=hub,
+1ea7:0064 2.4G Mouse drv=usbhid,
+368b:8d81 AIC 8800D80 drv=aic8800_fdrv,btusb,
+1a86:8095 USB Hub drv=hub,
+0020:0b21 USB Audio Device   drv=snd-usb-audio,usbhid,
+174f:1158 Lenovo EasyCamera drv=uvcvideo,
+0bda:0129 USB2.0-CRW drv=rtsx_usb,
+== input
+N: Name="Lid Switch"
+H: Handlers=event0 
+N: Name="Power Button"
+H: Handlers=kbd event1 
+N: Name="Power Button"
+H: Handlers=kbd event2 
+N: Name="Speakup"
+H: Handlers=kbd event3 
+N: Name="AT Translated Set 2 keyboard"
+H: Handlers=sysrq kbd leds event4 
+N: Name="2.4G Mouse"
+H: Handlers=event5 
+N: Name="2.4G Mouse"
+H: Handlers=event6 
+N: Name="SynPS/2 Synaptics TouchPad"
+H: Handlers=event7 
+N: Name="Generic USB Audio Device  "
+H: Handlers=kbd event8 
+N: Name="Ideapad extra buttons"
+H: Handlers=kbd event9 
+N: Name="Video Bus"
+H: Handlers=kbd event10 
+N: Name="HDA Intel PCH Mic"
+H: Handlers=event11 
+N: Name="HDA Intel PCH Headphone"
+H: Handlers=event12 
+N: Name="HDA Intel PCH HDMI/DP,pcm=3"
+H: Handlers=event13 
+N: Name="HDA Intel PCH HDMI/DP,pcm=7"
+H: Handlers=event14 
+N: Name="HDA Intel PCH HDMI/DP,pcm=8"
+H: Handlers=event15 
+== iio devices
+== HID sensor platform devices
+== camera platform devices
+== i2c devices
+5-0050 name=spd modalias=i2c:spd driver=
+5-0052 name=spd modalias=i2c:spd driver=
+i2c-0 name=i915 gmbus dpc modalias= driver=
+i2c-1 name=i915 gmbus dpb modalias= driver=
+i2c-2 name=i915 gmbus dpd modalias= driver=
+i2c-3 name=AUX A/DDI A/PHY A modalias= driver=
+i2c-4 name=AUX C/DDI C/PHY C modalias= driver=
+i2c-5 name=SMBus I801 adapter at 0000:00:1f.4 modalias= driver=
+== media devices
+media0 model=Lenovo EasyCamera: Lenovo EasyC path=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.0/media0
+== camera probe state
+(no matching sensor I2C devices)
+i2c drivers_autoprobe=1
+== deferred probes unavailable (/sys/kernel/debug/devices_deferred)
+== video devices (cameras)
+video0 Lenovo EasyCamera: Lenovo EasyC driver=uvcvideo
+video1 Lenovo EasyCamera: Lenovo EasyC driver=uvcvideo
+== net
+dummy0
+erspan0
+eth0
+gre0
+gretap0
+ifb0
+ifb1
+ip6_vti0
+ip6gre0
+ip6tnl0
+ip_vti0
+lo
+sit0
+tunl0
+wlan0
+== bluetooth
+hci0
+== backlight
+/sys/class/backlight/intel_backlight max=208 cur=208
+== thermal zones (zone type temp_mC policy; trips: type temp_mC)
+thermal_zone0 pch_skylake 50000 step_wise
+  trip_point_0: critical 115000
+== RAPL power limits before Android (zone constraint name power_uW window_us)
+intel-rapl:0 package-0 constraint_0: long_term 25000000 27983872
+intel-rapl:0 package-0 constraint_1: short_term 25000000 2440
+intel-rapl:0:0 core constraint_0: long_term 0 976
+intel-rapl:0:1 uncore constraint_0: long_term 0 976
+intel-rapl:0:2 dram constraint_0: long_term 0 976
+intel-rapl:1 psys constraint_0: long_term 15000000 27983872
+intel-rapl:1 psys constraint_1: short_term 18750000 976
+== cooling devices (device type cur/max)
+cooling_device0 Processor 0/10
+cooling_device1 Processor 0/10
+cooling_device2 Processor 0/10
+cooling_device3 Processor 0/10
+== gpu (drm card: driver)
+card1: i915 0x8086 0x1916 
+== gpu dmesg
+[    0.453494][    T1] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    0.453496][    T1] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    0.457631][    T1] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    5.101039][    T1] gbos-stage0: loaded gbos.cfg: MODE=boot SHELL_AT=none LOAD_I915=auto LOAD_WIFI=0
+[    5.995806][  T281] i915 0000:00:02.0: [drm] Found skylake/ult (device ID 1916) integrated display version 9.00 stepping H0
+[    5.996420][  T281] i915 0000:00:02.0: [drm] VT-d active for gfx access
+[    5.996920][  T281] i915 0000:00:02.0: vgaarb: deactivate vga console
+[    5.996961][  T281] i915 0000:00:02.0: [drm] Using Transparent Hugepages
+[    6.000286][  T281] i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=io+mem:owns=io+mem
+[    6.006114][   T54] i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/skl_dmc_ver1_27.bin (v1.27)
+[    6.038831][  T281] i915 0000:00:02.0: [drm] Registered 3 planes with drm panic
+[    6.038836][  T281] [drm] Initialized i915 1.6.0 for 0000:00:02.0 on minor 1
+[    6.052142][   T65] snd_hda_intel 0000:00:1f.3: bound 0000:00:02.0 (ops intel_audio_component_bind_ops [i915])
+[    6.062732][  T281] fbcon: i915drmfb (fb0) is primary device
+[    6.092573][  T281] i915 0000:00:02.0: [drm] fb0: i915drmfb frame buffer device
+== sound
+ 0 [Device         ]: USB-Audio - USB Audio Device
+                      Generic USB Audio Device at usb-0000:00:14.0-2.4, full speed
+ 1 [PCH            ]: HDA-Intel - HDA Intel PCH
+                      HDA Intel PCH at 0xa1120000 irq 133
+== sound codecs
+--- /proc/asound/card1/codec#0
+Codec: Conexant Generic
+Address: 0
+Vendor Id: 0x14f1510f
+Subsystem Id: 0x17aa3821
+Revision Id: 0x100100
+Default PCM:
+Node 0x16 [Pin Complex] wcaps 0x400581: Stereo
+  Pin Default 0x04211040: [Jack] HP Out at Ext Right
+Node 0x17 [Pin Complex] wcaps 0x400501: Stereo
+  Pin Default 0x94170110: [Fixed] Speaker at Int Right
+Node 0x18 [Pin Complex] wcaps 0x40048b: Stereo Amp-In
+  Pin Default 0x40f001f0: [N/A] Other at Ext N/A
+Node 0x19 [Pin Complex] wcaps 0x40048b: Stereo Amp-In
+  Pin Default 0x04a11030: [Jack] Mic at Ext Right
+Node 0x1a [Pin Complex] wcaps 0x40048b: Stereo Amp-In
+  Pin Default 0x94a70120: [Fixed] Mic at Int Right
+--- /proc/asound/card1/codec#2
+Codec: Intel Skylake HDMI
+Address: 2
+Vendor Id: 0x80862809
+Subsystem Id: 0x80860101
+Revision Id: 0x100000
+Default PCM:
+Node 0x05 [Pin Complex] wcaps 0x40778d: 8-Channels Digital Amp-Out CP
+  Pin Default 0x18560010: [Jack] Digital Out at Int HDMI
+Node 0x06 [Pin Complex] wcaps 0x40778d: 8-Channels Digital Amp-Out CP
+  Pin Default 0x18560010: [Jack] Digital Out at Int HDMI
+Node 0x07 [Pin Complex] wcaps 0x40778d: 8-Channels Digital Amp-Out CP
+  Pin Default 0x18560010: [Jack] Digital Out at Int HDMI
+== HDA pin overrides (HDA_PINS=unset)
+hwC1D0 user:  driver: 
+hwC1D2 user:  driver: 
+== sound pcm
+00-00: USB Audio : USB Audio : playback 1 : capture 1
+01-00: Generic Analog : Generic Analog : playback 1 : capture 1
+01-03: HDMI 0 : HDMI 0 : playback 1
+01-07: HDMI 1 : HDMI 1 : playback 1
+01-08: HDMI 2 : HDMI 2 : playback 1
+== sound inputs
+N: Name="HDA Intel PCH Mic"
+N: Name="HDA Intel PCH Headphone"
+N: Name="HDA Intel PCH HDMI/DP,pcm=3"
+N: Name="HDA Intel PCH HDMI/DP,pcm=7"
+N: Name="HDA Intel PCH HDMI/DP,pcm=8"
+== sound speaker nodes
+--- /proc/asound/card1/codec#0
+Node 0x14 [Audio Input] wcaps 0x100d1b: Stereo Amp-In R/L
+  Amp-In caps: ofs=0x4a, nsteps=0x50, stepsize=0x03, mute=1
+  Amp-In vals:  [0xca 0xca] [0xca 0xca] [0xca 0xca]
+  Converter: stream=0, channel=0
+  SDI-Select: 0
+  PCM:
+    rates [0x160]: 44100 48000 96000
+    bits [0xa]: 16 24
+    formats [0x1]: PCM
+  Power states:  D0 D1 D2 D3 EPSS
+  Power: setting=D0, actual=D0
+  Connection: 3
+     0x19* 0x1a 0x15
+Node 0x17 [Pin Complex] wcaps 0x400501: Stereo
+  Pincap 0x00000010: OUT
+  Pin Default 0x94170110: [Fixed] Speaker at Int Right
+    Conn = Analog, Color = Unknown
+    DefAssociation = 0x1, Sequence = 0x0
+    Misc = NO_PRESENCE
+  Pin-ctls: 0x40: OUT
+  Power states:  D0 D1 D2 D3 EPSS
+  Power: setting=D0, actual=D0
+  Connection: 2
+     0x10 0x11*
+--- /proc/asound/card1/codec#2
+Node 0x02 [Audio Output] wcaps 0x6611: 8-Channels Digital
+  Converter: stream=0, channel=0
+  Digital: Enabled KAE
+  Digital category: 0x0
+  IEC Coding Type: 0x0
+  PCM:
+    rates [0x7f0]: 32000 44100 48000 88200 96000 176400 192000
+    bits [0x1a]: 16 24 32
+    formats [0x5]: PCM AC3
+  Power states:  D0 D3 EPSS
+  Power: setting=D0, actual=D0
+Node 0x03 [Audio Output] wcaps 0x6611: 8-Channels Digital
+  Converter: stream=0, channel=0
+  Digital: Enabled KAE
+  Digital category: 0x0
+  IEC Coding Type: 0x0
+  PCM:
+    rates [0x7f0]: 32000 44100 48000 88200 96000 176400 192000
+    bits [0x1a]: 16 24 32
+    formats [0x5]: PCM AC3
+  Power states:  D0 D3 EPSS
+  Power: setting=D0, actual=D0
+== sound dmesg
+[    0.061249][    T0] Kernel command line: console=tty0 loglevel=4 printk.devkmsg=on printk.time=1 earlyprintk=efi,keep fbcon=nodefer panic=0 sysrq_always_enabled no_console_suspend rdinit=/init stack_depot_disable=on cgroup_disable=pressure androidboot.hardware=android-desktop androidboot.slot_suffix=_a androidboot.console=tty0 androidboot.verifiedbootstate=orange androidboot.selinux=permissive log_buf_len=16M consoleblank=0 gbos_permissive audit_backlog_limit=8192 ibt=off speakup.synth=soft 
+[    0.063831][    T0] software IO TLB: area num 4.
+[    0.379670][    T1] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    0.379671][    T1] software IO TLB: mapped [mem 0x0000000080fdf000-0x0000000084fdf000] (64MB)
+[    0.453098][    T1] initialized device: /dev/softsynth, node (MAJOR 10, MINOR 260)
+[    0.453099][    T1] initialized device: /dev/softsynthu, node (MAJOR 10, MINOR 261)
+[    0.453169][    T1] synth name on entry is: soft
+[    0.463285][    T1] usbcore: registered new interface driver snd-usb-audio
+[    1.892350][   T79] usb 1-2.4: Product: USB Audio Device  
+[    1.911202][   T79] input: Generic USB Audio Device   as /devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2.4/1-2.4:1.3/0003:0020:0B21.0002/input/input9
+[    1.964705][   T79] hid-generic 0003:0020:0B21.0002: input,hidraw1: USB HID v2.01 Device [Generic USB Audio Device  ] on usb-0000:00:14.0-2.4/input3
+[    6.052142][   T65] snd_hda_intel 0000:00:1f.3: bound 0000:00:02.0 (ops intel_audio_component_bind_ops [i915])
+[    6.069109][   T54] snd_hda_codec_generic hdaudioC1D0: autoconfig for Generic: line_outs=1 (0x17/0x0/0x0/0x0/0x0) type:speaker
+[    6.069113][   T54] snd_hda_codec_generic hdaudioC1D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    6.069115][   T54] snd_hda_codec_generic hdaudioC1D0:    hp_outs=1 (0x16/0x0/0x0/0x0/0x0)
+[    6.069116][   T54] snd_hda_codec_generic hdaudioC1D0:    mono: mono_out=0x0
+[    6.069117][   T54] snd_hda_codec_generic hdaudioC1D0:    inputs:
+[    6.069118][   T54] snd_hda_codec_generic hdaudioC1D0:      Mic=0x19
+[    6.069119][   T54] snd_hda_codec_generic hdaudioC1D0:      Internal Mic=0x1a
+[   16.636624][    T1] gbos-stage0: hwdetect: devices after 5s: wifi= bt= sound= 0 [Device ]: USB-Audio - USB Audio Device; 1 [PCH ]: HDA-Intel - HDA Intel PCH; backlight=intel_backlight 
+[   17.627375][    T1] releasing synth soft
+[   17.627615][    T1] unregistered /dev/softsynth
+[   17.627621][    T1] unregistered /dev/softsynthu
+[   23.129313][    T1] gbos-stage0: hwdetect: devices after 4s: wifi=wlan0  bt=hci0  sound= 0 [Device ]: USB-Audio - USB Audio Device; 1 [PCH ]: HDA-Intel - HDA Intel PCH; backlight=intel_backlight 
+== soundwire
+soundwire_intel sdw_link_skip_mask=0
+== soundwire dmesg
+[    5.644960][    T1] gbos-stage0: hwdetect: SoundWire codec modules requested (before coldplug)
+== rfkill
+ideapad_wlan wlan soft=1 hard=0
+ideapad_bluetooth bluetooth soft=1 hard=0
+hci0 bluetooth soft=0 hard=0
+phy0 wlan soft=0 hard=0
+== missing firmware
+== MODOPTS
+mt7921_common.disable_clc=1
+== display (drm connectors: status, enabled, first modes)
+card1-DP-1 status=disconnected enabled=disabled
+card1-HDMI-A-1 status=disconnected enabled=disabled
+card1-HDMI-A-2 status=disconnected enabled=disabled
+card1-eDP-1 status=connected enabled=enabled
+    1600x900
+    1600x900
+== i915 parameters
+disable_display=N
+disable_power_well=-1
+dmc_firmware_path=(null)
+edp_vswing=0
+enable_dc=-1
+enable_dmc_wl=-1
+enable_dp_mst=Y
+enable_dpcd_backlight=-1
+enable_dpt=Y
+enable_dsb=Y
+enable_fbc=-1
+enable_flipq=N
+enable_guc=-1
+enable_hangcheck=Y
+enable_ips=Y
+enable_panel_replay=-1
+enable_psr=-1
+enable_psr2_sel_fetch=Y
+enable_sagv=Y
+error_capture=Y
+force_probe=
+force_reset_modeset_test=N
+gsc_firmware_path=(null)
+guc_firmware_path=(null)
+guc_log_level=-1
+huc_firmware_path=(null)
+invert_brightness=0
+lmem_bar_size=0
+lmem_size=0
+load_detect_test=N
+lvds_channel_mode=0
+memtest=N
+mitigations=auto
+mmio_debug=0
+modeset=-1
+nuclear_pageflip=N
+panel_use_ssc=-1
+psr_safest_params=N
+request_timeout_ms=20000
+reset=3
+vbt_firmware=(null)
+vbt_sdvo_panel_type=-1
+verbose_state_checks=Y
+== driver messages (wifi, graphics, camera, sensors, audio, bluetooth; first 250)
+[    0.453494][    T1] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    0.453496][    T1] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    0.457631][    T1] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    1.716171][   T71] usb 1-4: Product: Lenovo EasyCamera
+[    1.720393][   T71] uvcvideo 1-4:1.0: Found UVC 1.00 device Lenovo EasyCamera (174f:1158)
+[    5.644960][    T1] gbos-stage0: hwdetect: SoundWire codec modules requested (before coldplug)
+[    5.995806][  T281] i915 0000:00:02.0: [drm] Found skylake/ult (device ID 1916) integrated display version 9.00 stepping H0
+[    5.996420][  T281] i915 0000:00:02.0: [drm] VT-d active for gfx access
+[    5.996961][  T281] i915 0000:00:02.0: [drm] Using Transparent Hugepages
+[    6.006114][   T54] i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/skl_dmc_ver1_27.bin (v1.27)
+[    6.038831][  T281] i915 0000:00:02.0: [drm] Registered 3 planes with drm panic
+[    6.038836][  T281] [drm] Initialized i915 1.6.0 for 0000:00:02.0 on minor 1
+[    6.092573][  T281] i915 0000:00:02.0: [drm] fb0: i915drmfb frame buffer device
+[    6.698753][  T281] Bluetooth: HCI device and connection manager initialized
+[    6.698757][  T281] Bluetooth: HCI socket layer initialized
+== tablet switch: chassis_type=10 intel_hid enable_sw_tablet_mode=(intel_hid not loaded) intel_vbtn=not loaded
+modprobe.d: 
+ACPI: PNP0C0D:00 
+== input capabilities (input name: ev sw)
+input0 Lid Switch: ev=21 sw=1
+input1 Power Button: ev=3 sw=0
+input10 Ideapad extra buttons: ev=13 sw=0
+input11 Video Bus: ev=3 sw=0
+input12 HDA Intel PCH Mic: ev=21 sw=10
+input13 HDA Intel PCH Headphone: ev=21 sw=4
+input14 HDA Intel PCH HDMI/DP,pcm=3: ev=21 sw=140
+input15 HDA Intel PCH HDMI/DP,pcm=7: ev=21 sw=140
+input16 HDA Intel PCH HDMI/DP,pcm=8: ev=21 sw=140
+input2 Power Button: ev=3 sw=0
+input3 AT Translated Set 2 keyboard: ev=120013 sw=0
+input4 Speakup: ev=3 sw=0
+input6 SynPS/2 Synaptics TouchPad: ev=b sw=0
+input7 2.4G Mouse: ev=9 sw=0
+input8 2.4G Mouse: ev=17 sw=0
+input9 Generic USB Audio Device  : ev=13 sw=0
+== serio ports (port description driver bind_mode)
+serio0 i8042 KBD port driver=atkbd bind_mode=auto
+serio1 i8042 AUX port driver=psmouse bind_mode=auto
+== intel_hid / intel_vbtn dmesg
+== /proc/bus/input/devices
+I: Bus=0019 Vendor=0000 Product=0005 Version=0000
+N: Name="Lid Switch"
+P: Phys=PNP0C0D/button/input0
+S: Sysfs=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0D:00/input/input0
+U: Uniq=
+H: Handlers=event0 
+B: PROP=0
+B: EV=21
+B: SW=1
+
+I: Bus=0019 Vendor=0000 Product=0001 Version=0000
+N: Name="Power Button"
+P: Phys=PNP0C0C/button/input0
+S: Sysfs=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0C:00/input/input1
+U: Uniq=
+H: Handlers=kbd event1 
+B: PROP=0
+B: EV=3
+B: KEY=8000 10000000000000 0
+
+I: Bus=0019 Vendor=0000 Product=0001 Version=0000
+N: Name="Power Button"
+P: Phys=LNXPWRBN/button/input0
+S: Sysfs=/devices/LNXSYSTM:00/LNXPWRBN:00/input/input2
+U: Uniq=
+H: Handlers=kbd event2 
+B: PROP=0
+B: EV=3
+B: KEY=8000 10000000000000 0
+
+I: Bus=0006 Vendor=0000 Product=0000 Version=0000
+N: Name="Speakup"
+P: Phys=speakup/input0
+S: Sysfs=/devices/virtual/input/input4
+U: Uniq=
+H: Handlers=kbd event3 
+B: PROP=0
+B: EV=3
+B: KEY=100000000000 0
+
+I: Bus=0011 Vendor=0001 Product=0001 Version=ab83
+N: Name="AT Translated Set 2 keyboard"
+P: Phys=isa0060/serio0/input0
+S: Sysfs=/devices/platform/i8042/serio0/input/input3
+U: Uniq=
+H: Handlers=sysrq kbd leds event4 
+B: PROP=0
+B: EV=120013
+B: KEY=402000007 ff803078f800d001 feffffdfffcfffff fffffffffffffffe
+B: MSC=10
+B: LED=7
+
+I: Bus=0003 Vendor=1ea7 Product=0064 Version=0110
+N: Name="2.4G Mouse"
+P: Phys=usb-0000:00:14.0-1.2/input0
+S: Sysfs=/devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1.2/1-1.2:1.0/0003:1EA7:0064.0001/input/input7
+U: Uniq=
+H: Handlers=event5 
+B: PROP=0
+B: EV=9
+B: ABS=10000000000
+
+I: Bus=0003 Vendor=1ea7 Product=0064 Version=0110
+N: Name="2.4G Mouse"
+P: Phys=usb-0000:00:14.0-1.2/input0
+S: Sysfs=/devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1.2/1-1.2:1.0/0003:1EA7:0064.0001/input/input8
+U: Uniq=
+H: Handlers=event6 
+B: PROP=0
+B: EV=17
+B: KEY=ff0000 0 0 0 0
+B: REL=1943
+B: MSC=10
+
+I: Bus=0011 Vendor=0002 Product=0007 Version=01b1
+N: Name="SynPS/2 Synaptics TouchPad"
+P: Phys=isa0060/serio1/input0
+S: Sysfs=/devices/platform/i8042/serio1/input/input6
+U: Uniq=
+H: Handlers=event7 
+B: PROP=1
+B: EV=b
+B: KEY=e520 30000 0 0 0 0
+B: ABS=660800011000003
+
+I: Bus=0003 Vendor=0020 Product=0b21 Version=0201
+N: Name="Generic USB Audio Device  "
+P: Phys=usb-0000:00:14.0-2.4/input3
+S: Sysfs=/devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2.4/1-2.4:1.3/0003:0020:0B21.0002/input/input9
+U: Uniq=20210726905926
+H: Handlers=kbd event8 
+B: PROP=0
+B: EV=13
+B: KEY=40 0 0 0 0 0 0 3800000800 e000000000000 0
+B: MSC=10
+
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="Ideapad extra buttons"
+P: Phys=ideapad/input0
+S: Sysfs=/devices/pci0000:00/0000:00:1f.0/PNP0C09:00/VPC2004:00/input/input10
+U: Uniq=
+H: Handlers=kbd event9 
+B: PROP=0
+B: EV=13
+B: KEY=400040000000000 40000001c0000 0 6000000000000000 100000000000 0 181400800100c00 400000000300600 0 2
+B: MSC=10
+
+I: Bus=0019 Vendor=0000 Product=0006 Version=0000
+N: Name="Video Bus"
+P: Phys=LNXVIDEO/video/input0
+S: Sysfs=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/LNXVIDEO:00/input/input11
+U: Uniq=
+H: Handlers=kbd event10 
+B: PROP=0
+B: EV=3
+B: KEY=3e000b00000000 0 0 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA Intel PCH Mic"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:1f.3/sound/card1/input12
+U: Uniq=
+H: Handlers=event11 
+B: PROP=0
+B: EV=21
+B: SW=10
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA Intel PCH Headphone"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:1f.3/sound/card1/input13
+U: Uniq=
+H: Handlers=event12 
+B: PROP=0
+B: EV=21
+B: SW=4
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA Intel PCH HDMI/DP,pcm=3"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:1f.3/sound/card1/input14
+U: Uniq=
+H: Handlers=event13 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA Intel PCH HDMI/DP,pcm=7"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:1f.3/sound/card1/input15
+U: Uniq=
+H: Handlers=event14 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA Intel PCH HDMI/DP,pcm=8"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:1f.3/sound/card1/input16
+U: Uniq=
+H: Handlers=event15 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+== lsmod
+Module                  Size  Used by    Tainted: G S
+zram                   86016  0 
+zsmalloc               36864  1 zram
+intel_rapl_msr         20480  0 
+snd_sof_pci_intel_skl    24576  0 
+snd_sof_intel_hda_generic    36864  1 snd_sof_pci_intel_skl
+soundwire_intel        77824  1 snd_sof_intel_hda_generic
+soundwire_generic_allocation    20480  1 soundwire_intel
+snd_sof_intel_hda_sdw_bpt    16384  1 soundwire_intel
+snd_sof_intel_hda_common   188416  3 snd_sof_pci_intel_skl,snd_sof_intel_hda_generic,snd_sof_intel_hda_sdw_bpt
+snd_soc_hdac_hda       20480  1 snd_sof_intel_hda_common
+snd_sof_intel_hda_mlink    40960  4 snd_sof_intel_hda_generic,soundwire_intel,snd_sof_intel_hda_sdw_bpt,snd_sof_intel_hda_common
+snd_sof_intel_hda      20480  2 snd_sof_intel_hda_generic,snd_sof_intel_hda_common
+snd_hda_ext_core       40960  5 snd_sof_intel_hda_sdw_bpt,snd_sof_intel_hda_common,snd_soc_hdac_hda,snd_sof_intel_hda_mlink,snd_sof_intel_hda
+soundwire_cadence      61440  1 soundwire_intel
+snd_sof_pci            20480  2 snd_sof_pci_intel_skl,snd_sof_intel_hda_generic
+snd_sof_xtensa_dsp     12288  1 snd_sof_intel_hda_generic
+snd_soc_sdw_utils     118784  1 snd_sof_intel_hda_generic
+snd_sof               380928  6 snd_sof_pci_intel_skl,snd_sof_intel_hda_generic,snd_sof_intel_hda_sdw_bpt,snd_sof_intel_hda_common,snd_sof_intel_hda,snd_sof_pci
+snd_sof_utils          12288  1 snd_sof
+crc8                   12288  1 soundwire_cadence
+snd_hda_codec_conexant    36864  0 
+btusb                  81920  0 
+btrtl                  32768  1 btusb
+btmtk                  36864  1 btusb
+btintel                69632  1 btusb
+btbcm                  28672  1 btusb
+bluetooth             925696  6 btusb,btrtl,btmtk,btintel,btbcm
+aic_zlp_quirk          12288  0 
+aic8800_fdrv          806912  0 
+aic_load_fw           106496  1 aic8800_fdrv
+cfg80211             1564672  1 aic8800_fdrv
+rtsx_usb               28672  0 
+i2c_i801               32768  0 
+i2c_smbus              16384  1 i2c_i801
+i915                 5062656  2 
+intel_gtt              32768  1 i915
+drm_buddy              28672  1 i915
+i2c_algo_bit           20480  1 i915
+drm_display_helper    290816  1 i915
+hwmon                  49152  1 i915
+r8169                 184320  0 
+intel_rapl_common      49152  1 intel_rapl_msr
+ideapad_laptop         53248  0 
+sparse_keymap          16384  1 ideapad_laptop
+platform_profile       24576  1 ideapad_laptop
+rfkill                 40960  3 bluetooth,cfg80211,ideapad_laptop
+video                  81920  2 i915,ideapad_laptop
+wmi                    40960  2 ideapad_laptop,video
+realtek                49152  0 
+snd_soc_rt715_sdca     40960  0 
+snd_soc_rt1316_sdw     24576  0 
+snd_soc_rt711_sdca     49152  0 
+snd_soc_rt721_sdca     53248  0 
+snd_soc_rt_sdw_common    16384  1 snd_soc_rt721_sdca
+snd_soc_rt1320_sdw     40960  0 
+regmap_sdw_mbq         12288  4 snd_soc_rt715_sdca,snd_soc_rt711_sdca,snd_soc_rt721_sdca,snd_soc_rt1320_sdw
+regmap_sdw             12288  5 snd_soc_rt715_sdca,snd_soc_rt1316_sdw,snd_soc_rt711_sdca,snd_soc_rt721_sdca,snd_soc_rt1320_sdw
+soundwire_bus        1183744 11 soundwire_intel,soundwire_generic_allocation,soundwire_cadence,snd_soc_sdw_utils,snd_soc_rt715_sdca,snd_soc_rt1316_sdw,snd_soc_rt711_sdca,snd_soc_rt721_sdca,snd_soc_rt1320_sdw,regmap_sdw_mbq,regmap_sdw
+rtsx_pci_sdmmc         28672  0 
+rtsx_pci              131072  1 rtsx_pci_sdmmc
+sdhci_pci             143360  0 
+cqhci                  36864  1 sdhci_pci
+sdhci_uhs2             36864  1 sdhci_pci
+sdhci                 118784  2 sdhci_pci,sdhci_uhs2

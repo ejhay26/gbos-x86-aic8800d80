@@ -1,0 +1,71 @@
+--- a/usb/hwdetect.sh
++++ b/usb/hwdetect.sh
+@@ -147,6 +147,10 @@
+   # Before MODOPTS, so a MODOPTS option for the same module comes later and wins.
+   gbos_tablet_switch_opts >> /etc/modprobe.d/gbos.conf
+   gbos_sdw_link_opts >> /etc/modprobe.d/gbos.conf
++  case " $MODOPTS " in
++    *" aic_load_fw.aic_fw_path="*) ;;
++    *) [ -d "$G/firmware/aic8800D80" ] && echo "options aic_load_fw aic_fw_path=$G/firmware" >> /etc/modprobe.d/gbos.conf ;;
++  esac
+ 
+   # Backward compatibility: map legacy XE_PARAMS to options xe ...
+   if [ -n "$XE_PARAMS" ]; then
+@@ -213,6 +217,27 @@
+   done
+ }
+ 
++# Eject AIC8800 USB mass-storage mode (a69c:5721..572f) so it re-enumerates as Wi-Fi/BT (a69c:8d80).
++gbos_aic_modeswitch() {
++  [ -x "$G/aic_eject" ] || return 0
++  for d in /sys/bus/usb/devices/*; do
++    [ -f "$d/idVendor" ] || continue
++    [ "$(cat "$d/idVendor" 2>/dev/null)" = "a69c" ] || continue
++    case "$(cat "$d/idProduct" 2>/dev/null)" in
++      5721|5722|5723|5724|5725|5726|5727|572a|572c|572f)
++        for b in "$d"/*/host*/target*/*/block/*; do
++          [ -e "$b" ] || continue
++          blk=${b##*/}
++          mdev -s 2>/dev/null
++          if [ -b "/dev/$blk" ] && "$G/aic_eject" "/dev/$blk"; then
++            log "hwdetect: ejected AIC8800 mass-storage /dev/$blk (a69c:$(cat "$d/idProduct" 2>/dev/null))"
++            sleep 1
++          fi
++        done ;;
++    esac
++  done
++}
++
+ gbos_coldplug() {
+   [ -f ${GBOS_MODALIAS:-/lib/modules/$(uname -r)/modules.alias} ] || { log "hwdetect: no modules.alias, skipping coldplug"; return 1; }
+   gbos_preload_phy
+@@ -224,6 +249,10 @@
+     # nothing to wait for: the hook's second coldplug spent its whole 1.1 s here ("122 (was 122)", Latitude 7320).
+     if [ "$(wc -l < ${GBOS_PROC_MODULES:-/proc/modules})" -ne $before ]; then gbos_settle_devices; fi
+     gbos_load_opmodes; mdev -s 2>/dev/null
++    gbos_aic_modeswitch
++    if grep -qi '^a69c$' /sys/bus/usb/devices/*/idVendor 2>/dev/null && grep -q '^aic_load_fw ' /proc/modules 2>/dev/null; then
++      sleep 2; mdev -s 2>/dev/null
++    fi
+     now=$(wc -l < ${GBOS_PROC_MODULES:-/proc/modules})
+     log "hwdetect: coldplug pass $p: $now modules loaded (was $before)"
+     [ $now -eq $before ] && break
+@@ -258,7 +287,12 @@
+     [ "$w" -eq 0 ] && grep -q '^iwlwifi ' /proc/modules && gbos_load_opmodes
+     # Peripherals created by the drivers loaded above (SoundWire codecs, Surface Aggregator children) appear after the first
+     # coldplug: another pass every 2 s while waiting.
+-    [ $((i % 2)) -eq 1 ] && gbos_coldplug_pass
++    if [ $((i % 2)) -eq 1 ]; then
++      gbos_coldplug_pass
++      if grep -qi '^368b$' /sys/bus/usb/devices/*/idVendor 2>/dev/null; then
++        modprobe -a -q btusb aic_zlp_quirk aic8800_fdrv 2>/dev/null || true
++      fi
++    fi
+     sleep 1; i=$((i+1))
+   done
+   gbos_rename_wifi
+@@ -632,4 +666,3 @@
+   gbos_hda_pins
+   gbos_hw_report
+ }
+-

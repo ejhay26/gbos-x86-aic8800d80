@@ -1,0 +1,16 @@
+# Compiled kernel modules & release archives (download from GitHub Releases)
+*.ko
+*.tar.gz
+*.zip
+*.img
+dist/
+release_assets/
+build/
+__pycache__/
+*.o
+*.mod
+*.mod.c
+*.order
+*.symvers
+*.cmd
+.tmp_versions/
