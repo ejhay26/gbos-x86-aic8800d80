@@ -99,21 +99,46 @@ If your `gbOS86` build is on kernel **`6.18.21-gbos-whl`**, you don't need to co
 | `fw/` | Raw firmware files (`aic8800`, `aic8800D80`, `aic8800D80N`, `aic8800D80X2`, `aic8800DC`, `aic8800DLN`) |
 | `gbos/hwdetect.aic8800.patch` | Clean diff showing the exact changes needed in `gbos-x86`'s `usb/hwdetect.sh` |
 | `gbos/hwdetect.sh` | Ready-to-use patched `hwdetect.sh` from my working `gbOS86` build |
-| `gbos/install-aic8800.sh` | Quick helper script for installing a release bundle onto `GBOS` / `GBOSSYS` |
-| `nix/aic8800_1.nix` | NixOS derivation referencing `shenmintao/aic8800d80` commit `43db800` |
+| `gbos/install-aic8800.sh` | Quick helper script (Linux / NixOS / WSL2) for installing a release bundle onto `GBOS` / `GBOSSYS` |
+| `scripts/build-gbos.sh` | Standard non-Nix build script (works on Linux, Android/Clang GKI, WSL2, Docker on macOS/Windows, or NixOS shells) |
+| `scripts/install-gbos.ps1` | Windows PowerShell helper script for installing a release bundle onto a mounted `GBOS` / `GBOSSYS` drive |
+| `drivers/aic8800/Makefile`, `dkms.conf`, `install.sh` | Standard Linux / DKMS build & install files (no Nix required) |
+| `aicrf_test/Android.mk` | Standard Android NDK/AOSP build file for the RF test tool |
+| `nix/aic8800_1.nix` | Optional NixOS derivation referencing `shenmintao/aic8800d80` commit `43db800` |
 | `docs/hwdetect-sample.txt` | Full verified `hwdetect.txt` output from a working boot |
 | `UPSTREAM_README.md` | Original README from `shenmintao/aic8800d80` (standard Linux / DKMS instructions) |
 | `LICENSE` | GNU GPL v2.0 |
 
 ---
 
-## Building From Source (For Newer `gbOS86` Kernels)
+## Building From Any Platform (Linux, NixOS, Android, macOS, Windows)
 
-Kernel modules check `vermagic`, so if `gbOS86` updates past `6.18.21-gbos-whl`, you'll want to rebuild the `.ko` files against the new kernel tree.
+You do **not** need NixOS — all normal `Makefile`, `Kconfig`, `dkms.conf`, `install.sh`, and firmware files are included right alongside the optional `nix/aic8800_1.nix` file.
 
-### Standard Linux / Docker (`gbos-kbuild`)
-Point `KDIR` at your built `gbOS86` kernel tree (must match the running kernel config & compiler):
+Because `.ko` kernel modules check `vermagic`, build them against the exact kernel build tree of your target OS (e.g. `6.18.21-gbos-whl` or whatever newer `gbOS86` kernel you run).
 
+| Platform | How to build |
+|---|---|
+| **Linux** (Ubuntu, Fedora, Arch, etc.) | Run `KDIR=/path/to/kernel-build sh scripts/build-gbos.sh` (or `make -C drivers/aic8800` / `sudo ./install.sh` for your host distro) |
+| **NixOS** | Use optional [`nix/aic8800_1.nix`](nix/aic8800_1.nix) or run `scripts/build-gbos.sh` inside a dev shell with kernel build deps |
+| **Android / gbOS86 (GKI + Clang)** | Run `KDIR=/path/to/android-kernel-out KVER=<ver> LLVM=1 sh scripts/build-gbos.sh` (cross-compiles with `clang`; `aicrf_test/Android.mk` is also included) |
+| **macOS** | Run `scripts/build-gbos.sh` inside Docker (`gbos-kbuild`) or a Linux VM — Linux `.ko` modules require a Linux kernel build tree |
+| **Windows** | Build inside **WSL2** or **Docker Desktop** using `scripts/build-gbos.sh`; install prebuilt release files natively from PowerShell via `scripts/install-gbos.ps1 -TargetDrive D:` |
+
+### Using `scripts/build-gbos.sh` (Recommended)
+```sh
+# Standard Linux / WSL2 / Docker (gbos-kbuild)
+KDIR=/path/to/gbos-kernel-build KVER=6.18.21-gbos-whl sh scripts/build-gbos.sh
+
+# Android / AOSP Clang kernel (like gbOS86)
+KDIR=/path/to/gbos-kernel-build KVER=6.18.21-gbos-whl LLVM=1 sh scripts/build-gbos.sh
+
+# From macOS / Windows via Docker Desktop
+docker run --rm -v "$PWD:/src" -w /src gbos-kbuild \
+  sh -c 'KDIR=/build/out KVER=6.18.21-gbos-whl LLVM=1 sh scripts/build-gbos.sh'
+```
+
+### Direct `make` (No Helper Script)
 ```sh
 make -C drivers/aic8800 -j"$(nproc)" \
   KDIR=/path/to/gbos-kernel-build \
@@ -129,8 +154,10 @@ Drop them into `gbos/modules/lib/modules/<KVER>/kernel/drivers/...`, run `depmod
 
 *(If you want to eliminate the need to flatten `fw/aic8800D80/*` into `gbos/firmware/` at compile time, you can patch `drivers/aic8800/aic_load_fw/aicbluetooth.c` line 322 so custom `aic_fw_path` also appends `/aic8800D80/`.)*
 
-### NixOS
-See [`nix/aic8800_1.nix`](nix/aic8800_1.nix) if you're building on NixOS (note that it swaps `/lib/firmware` for `/run/current-system/firmware`, so on `gbOS86` we rely on `aic_fw_path=/gbos/gbos/firmware` via `hwdetect.sh`).
+### Installing From Windows PowerShell (Prebuilt Release)
+```powershell
+.\scripts\install-gbos.ps1 -TargetDrive D:
+```
 
 ### Can I Use This on Regular Linux (Not GoogleBook OS)?
 Yep! The driver source in `drivers/` and `fw/` is just upstream `shenmintao/aic8800d80`, so it works on normal Linux distros too — check [`UPSTREAM_README.md`](UPSTREAM_README.md) for regular `make && sudo make install` / DKMS instructions. The `gbos/` folder and the prebuilt `6.18.21-gbos-whl` release binaries are the GoogleBook OS-specific parts.
